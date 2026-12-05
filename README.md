@@ -127,6 +127,8 @@ Gdy średnia ważona ceny z całego miesiąca przekroczy próg, Pstryk daje na F
 | 2026 | 0,61 zł/kWh brutto | energia + opłata za obsługę ([regulamin 2026](https://pstryk.pl/regulamin-tarcza-pstryk-2026)) |
 | 2027 | 0,50 zł/kWh netto | sama energia (bez obsługi i dystrybucji); dla umów **zawartych** do 31.12.2026 ([regulamin 2027](https://pstryk.pl/regulamin-tarcza-pstryk-2027)) |
 
+Do rabatu za 2025–2026 integracja dolicza VAT od akcyzy (5 zł/MWh × 23%, ok. 0,12 zł na 100 kWh). Tak wychodzi na prawdziwej FV za 11.2026: sam wzór z regulaminu daje 423,38 zł, a na fakturze jest 425,12 zł (różnica 1,74 zł = VAT od akcyzy 7,57 zł). Dla progu netto 2027 nie ma jeszcze faktury do porównania.
+
 Rabat obniża fakturę w modelu depozytu, także w bieżącym miesiącu (szacunek na dziś — ostateczny zależy od średniej z całego miesiąca). Strona OSD dostaje rabat policzony z kWh OSD.
 
 Uwagi z regulaminów:

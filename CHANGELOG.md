@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1
+
+### Tarcza Pstryk — zgodność z fakturą
+
+- Sprawdzone na prawdziwej FV za listopad 2026: kWh, energia, opłata za obsługę i faktura przed rabatem zgadzały się z modelem co do grosza, a rabat był niższy o 1,74 zł. Pstryk dolicza do Tarczy **VAT od akcyzy** (5 zł/MWh × 23%). Model liczy teraz tak samo (dla progów brutto 2025–2026) i daje dokładnie kwotę z FV.
+- Średnia ceny w tarczy (`model_shield_avg`) bez zmian, zgodnie z definicją z regulaminu.
+
 ## v1.3.0
 
 ### Tarcza Pstryk

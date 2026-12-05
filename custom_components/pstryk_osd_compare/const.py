@@ -58,6 +58,9 @@ SHIELD_RULES: dict[int, tuple[float, str]] = {
 }
 SHIELD_LAST_OPEN_YEAR = 2026  # rules for later years require a contract from this year or earlier
 VAT_RATE = 0.23
+# Excise on electricity, net zł/kWh (5 zł/MWh). The 2026 Tarcza discount on a real FV (XI 2026)
+# equals the gross-basis formula plus the VAT on excise, to the grosz.
+EXCISE_PLN_PER_KWH = 0.005
 
 # Keys accepted inside official_months[YYYY-MM]
 OFFICIAL_MONTH_FIELDS = (

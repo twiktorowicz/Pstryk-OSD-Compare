@@ -379,7 +379,15 @@ def test_shield_discount_2026_gross_energy_and_service():
     # 100 kWh, energy 0.60 net + service 0.08 net → 0.8364 brutto/kWh > 0.61
     disc, avg = shield_discount(2026, 100.0, 60.0, 8.0, {2026})
     assert avg == pytest.approx(0.8364)
-    assert disc == pytest.approx(83.64 - 61.0)
+    # + VAT on excise: 100 kWh × 0.005 × 0.23
+    assert disc == pytest.approx(83.64 - 61.0 + 0.115)
+
+
+def test_shield_discount_2026_matches_real_invoice():
+    # FV XI 2026: 1513.586 kWh, energy 1197.73 gross, service 148.94 gross → Tarcza 425.12
+    disc, avg = shield_discount(2026, 1513.586, 1197.73 / 1.23, 148.94 / 1.23, {2026})
+    assert round(avg, 3) == 0.890
+    assert round(disc, 2) == 425.12
 
 
 def test_shield_discount_2027_net_energy_only():
@@ -421,9 +429,10 @@ def test_month_model_totals_shield_per_side():
     hours, until = _shield_hours()
     m = month_model_totals(hours, BASIS_GROSS, until, date(2026, 11, 1), {2026})["2026-11"]
     # Σ(energy+service) = 1.08 + 0.48 = 1.56 net → 1.9188 brutto; limit 2 kWh × 0.61 = 1.22
-    assert m["p_shield"] == pytest.approx(1.9188 - 1.22)
+    # + VAT on excise (kWh × 0.005 × 0.23)
+    assert m["p_shield"] == pytest.approx(1.9188 - 1.22 + 2 * 0.00115)
     assert m["p_shield_avg"] == pytest.approx(0.9594)
-    assert m["t_shield"] == pytest.approx(2 * (1.9188 - 1.22))
+    assert m["t_shield"] == pytest.approx(2 * (1.9188 - 1.22 + 2 * 0.00115))
     off = month_model_totals(hours, BASIS_GROSS, until, date(2026, 11, 1), ())["2026-11"]
     assert off["p_shield"] == 0.0 and off["p_shield_avg"] is None
 

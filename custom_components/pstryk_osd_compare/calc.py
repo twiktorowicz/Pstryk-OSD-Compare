@@ -12,6 +12,7 @@ from .const import (
     BASIS_BALANCED,
     BASIS_GROSS,
     DEFAULT_SETTLEMENT_DAY,
+    EXCISE_PLN_PER_KWH,
     METRICS,
     SHIELD_GROSS_ENERGY_SERVICE,
     SHIELD_LAST_OPEN_YEAR,
@@ -460,7 +461,10 @@ def shield_discount(
     limit, rule_basis = rule
     if rule_basis == SHIELD_GROSS_ENERGY_SERVICE:
         cost = (energy_net + service_net) * (1 + VAT_RATE)
-        discount = cost - limit * kwh
+        if cost <= limit * kwh:
+            return 0.0, cost / kwh
+        # Pstryk also refunds the VAT on excise (FV XI 2026: 423.38 + 1.74 = 425.12)
+        discount = cost - limit * kwh + EXCISE_PLN_PER_KWH * kwh * VAT_RATE
     else:
         cost = energy_net
         discount = (cost - limit * kwh) * (1 + VAT_RATE)
